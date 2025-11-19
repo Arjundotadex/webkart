@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+* {
+  cursor: none;
+}
+
+a, button, [role="button"], .cursor-hover {
+  cursor: none;
+}
+
+/* Show cursor on touch devices and tablets */
+@media (hover: none), (max-width: 1023px) {
+  * {
+    cursor: auto !important;
+  }
+}
+
+@keyframes gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+/* Smooth scrolling with easing */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Account for fixed navbar */
+}
+
+/* Better scroll behavior for iOS */
+body {
+  -webkit-overflow-scrolling: touch;
+  overflow-x: hidden;
+}
+
+/* GPU acceleration for smooth animations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hardware acceleration for animated elements */
+[class*="motion-"] {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+/* Optimize transforms for better performance */
+.transform,
+[style*="transform"] {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Smoother momentum scrolling on mobile */
+@media (max-width: 1023px) {
+  html {
+    scroll-behavior: auto; /* Prevents janky scroll on mobile */
+  }
+  
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Reduce expensive backdrop-blur on mobile for better performance */
+  .backdrop-blur-xl {
+    backdrop-filter: blur(8px) !important;
+  }
+  
+  .backdrop-blur-2xl {
+    backdrop-filter: blur(12px) !important;
+  }
+  
+  /* Reduce motion complexity on mobile */
+  @media (prefers-reduced-motion: no-preference) {
+    [class*="animate-"] {
+      animation-duration: 0.8s !important;
+    }
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
